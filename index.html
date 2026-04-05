@@ -3,34 +3,96 @@
 <head>
     <title>VueJs Demo Example</title>
     <script src="https://unpkg.com/vue@3"></script>
-    </script>
     <style>
-        .container {
-            border: solid black 2px;
-            height: 400px;
-            width: 200px;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translateX(-50%) translateY(-50%);
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
-        .calculater {
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 350px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        h2 {
+            margin-top: 25px;
+            color: #667eea;
+            font-size: 22px;
+            font-weight: 500;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 8px;
         }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <h1 class="calculater">Calculater</h1>
-        <input v-model="num1" /><br>
-        <input v-model="opt" />
-        <input v-model="num2" />
-        <button v-on:click="cal">Add two numbers</button>
-        <h2>The sum is {{sum}}</h2>
+        <h1>🧮 Calculator</h1>
+        <input v-model="num1" type="number" placeholder="Enter first number" />
+        <input v-model="opt" type="text" placeholder="Operator (+, -, *, /)" />
+        <input v-model="num2" type="number" placeholder="Enter second number" />
+        <button v-on:click="cal">Calculate</button>
+        <h2>Result: {{sum}}</h2>
     </div>
     <script>
         const app = Vue.createApp({
